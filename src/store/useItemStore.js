@@ -3,10 +3,10 @@ import { api } from "../api/api"
 
 export const useItemStore = create((set) => ({
     items: [],
-    getItems: async (own = false) => {
+    getItems: async () => {
         try {
             const res = await api.getItems()
-            set({ items })
+            set({ items: res })
         } catch (error) {
             console.error(error)
         }
