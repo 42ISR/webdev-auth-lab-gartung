@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import Button from "../components/Button"
 import Input from "../components/Input"
-import { api, getErrorMessage } from "../api/api"
+import { api } from "../api/api"
 import { useUserStore } from "../store/useUserStore"
 
 const Login = () => {
@@ -23,8 +23,9 @@ const Login = () => {
             const session = await api.loginUser(user)
             setSession(session)
             navigate("/")
-        } catch (err) {
-            setError(getErrorMessage(err))
+        } catch (error) {
+            console.error(error)
+            setError(error.response?.data?.error || "Неверное имя пользователя или пароль")
         }
     }
 

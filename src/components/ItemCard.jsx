@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom"
 
-const ItemCard = ({ id, title, description, price, highestBid, bidCount, username }) => {
+const ItemCard = ({ id, title, description, price, highestBid, bidCount, username, imageUrl }) => {
     return (
         <Link to={`/item/${id}`}>
             <div className="item-card">
-                {/* <img src={imageUrl} className="item-image" />  */}
+                <img src={imageUrl || null} className="item-image" alt={title} />
                 <div className="item-content">
                     <span className="status-badge status-active">Активное</span>
                     <h3 className="item-title">{title}</h3>

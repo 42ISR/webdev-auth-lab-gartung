@@ -2,15 +2,17 @@ import { useEffect, useState } from "react"
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import Input from '../components/Input'
 import Button from '../components/Button'
-import { api, getErrorMessage } from "../api/api"
+import { api } from "../api/api"
 import { useUserStore } from "../store/useUserStore"
 import { useItemStore } from "../store/useItemStore"
+
+const getErrorMessage = (error) => 
+    error.response?.data?.error || error.response?.data?.message || "Ошибка"
 
 const ItemDetail = () => {
     const { id } = useParams()
     const navigate = useNavigate()
     const items = useItemStore((state) => state.items)
-    const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState(null)
     const getItems = useItemStore((state) => state.getItems)
     const session = useUserStore((state) => state.session)
@@ -49,6 +51,7 @@ const ItemDetail = () => {
             await getItems()
             await loadBids()
         } catch (err) {
+            console.error(err)
             setError(getErrorMessage(err))
         }
     }
@@ -59,6 +62,7 @@ const ItemDetail = () => {
             await getItems()
             navigate("/")
         } catch (err) {
+            console.error(err)
             setError(getErrorMessage(err))
         }
     }
@@ -75,24 +79,19 @@ const ItemDetail = () => {
 
                     <div className="item-info">
                         <span className="item-status">{item.status}</span>
-
                         <h1 className="item-title-large">{item.title}</h1>
 
                         <div className="item-seller-info">
                             <div className="seller-avatar">{item.username.slice(0, 2).toUpperCase()}</div>
                             <div className="seller-details">
-                                <div className="seller-name">
-                                    {item.username}
-                                </div>
+                                <div className="seller-name">{item.username}</div>
                                 <div className="seller-date">
                                     {new Date(item.createdAt).toLocaleString("ru-RU")}
                                 </div>
                             </div>
                         </div>
 
-                        <div className="item-description-full">
-                            {item.description}
-                        </div>
+                        <div className="item-description-full">{item.description}</div>
 
                         <div className="price-section">
                             <div className="starting-price">Начальная цена:</div>
@@ -134,10 +133,7 @@ const ItemDetail = () => {
 
                     <div className="bids-list">
                         {bids.map((bid, index) => (
-                            <div
-                                key={bid.id}
-                                className={index === 0 ? "bid-item highest-bid-item" : "bid-item"}
-                            >
+                            <div key={bid.id} className={index === 0 ? "bid-item highest-bid-item" : "bid-item"}>
                                 <div className="bid-user">
                                     <div className="bid-avatar">{bid.username.slice(0, 2).toUpperCase()}</div>
                                     <div className="bid-details">

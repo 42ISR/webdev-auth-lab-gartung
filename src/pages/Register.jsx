@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Button from '../components/Button'
 import Input from '../components/Input'
 import { Link, useNavigate } from 'react-router-dom'
-import { api, getErrorMessage } from "../api/api"
+import { api } from "../api/api"
 import { useUserStore } from "../store/useUserStore"
 
 const Register = () => {
@@ -29,8 +29,9 @@ const Register = () => {
             const session = await api.registerUser(user)
             setSession(session)
             navigate("/")
-        } catch (err) {
-            setError(getErrorMessage(err))
+        } catch (error) {
+            console.error(error)
+            setError(error.response?.data?.error || "Ошибка при регистрации")
         }
     }
 
@@ -89,9 +90,7 @@ const Register = () => {
                             autoComplete="new-password"
                         />
                         <div className="password-strength">
-                            <div
-                                className="password-strength-bar"
-                                id="password-strength-bar"></div>
+                            <div className="password-strength-bar" id="password-strength-bar"></div>
                         </div>
                         <div className="form-hint">Минимум 6 символов</div>
                         <div className="form-error">

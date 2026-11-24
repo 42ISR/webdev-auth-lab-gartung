@@ -5,10 +5,12 @@ import { useUserStore } from "../store/useUserStore"
 const Logout = () => {
     const navigate = useNavigate()
     const clearSession = useUserStore((state) => state.clearSession)
+    
     useEffect(() => {
         clearSession()
         navigate("/")
     }, [])
+    
     return <></>
 }
 
